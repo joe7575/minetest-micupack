@@ -519,9 +519,9 @@ minetest.register_node("biogasmachines:gasfurnace", {
 	drop = "",
 	can_dig = can_dig,
 
-	after_dig_node = function(pos, oldnode, oldmetadata, digger)
-		--machine:after_dig_node(pos, oldnode, oldmetadata, digger)
-		after_dig_node(pos, oldnode, oldmetadata, digger)
+	on_dig = function(pos, node, player)
+		machine:on_dig_node(pos, node, player)
+		tubelib.remove_node(pos)
 	end,
 
 	on_rotate = screwdriver.disallow,
@@ -566,9 +566,9 @@ minetest.register_node("biogasmachines:gasfurnace_active", {
 	drop = "",
 	can_dig = can_dig,
 
-	after_dig_node = function(pos, oldnode, oldmetadata, digger)
-		--machine:after_dig_node(pos, oldnode, oldmetadata, digger)
-		after_dig_node(pos, oldnode, oldmetadata, digger)
+	on_dig = function(pos, node, player)
+		machine:on_dig_node(pos, node, player)
+		tubelib.remove_node(pos)
 	end,
 
 	on_rotate = screwdriver.disallow,
